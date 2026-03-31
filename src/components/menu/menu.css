@@ -1,0 +1,421 @@
+/* Menus — tabs + sections (matches Mercato home tokens) */
+
+.menu-page {
+  --ink: var(--color-ink);
+  --ink-muted: var(--color-ink-muted);
+  --cream: var(--color-cream);
+  --cream-dark: var(--color-cream-dark);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --ring: var(--focus-ring);
+
+  min-height: 100svh;
+  color: var(--ink-muted);
+  background: var(--cream);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.menu-page h1,
+.menu-page h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.menu-page a {
+  color: inherit;
+}
+
+.menu-page__skip {
+  position: absolute;
+  left: -9999px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--cream-dark);
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.menu-page__skip:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.menu-main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 2rem 4.5rem;
+}
+
+.menu-hero {
+  padding-top: 5.5rem;
+  padding-bottom: 3rem;
+  text-align: center;
+}
+
+@media (min-width: 641px) {
+  .menu-hero {
+    padding-top: 6rem;
+  }
+}
+
+.menu-hero__eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+}
+
+.menu-hero__title {
+  font-size: clamp(2.5rem, 5vw, 3.25rem);
+  margin: 0 0 0.75rem;
+  line-height: 1.1;
+}
+
+.menu-hero__lead {
+  margin: 0 auto;
+  max-width: 40ch;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.menu-hero__legend {
+  margin: 1.25rem auto 0;
+  max-width: 42ch;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.menu-hero__legend abbr {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Tabs */
+.menu-tabs-wrap {
+  position: sticky;
+  top: 4.25rem;
+  z-index: 20;
+  margin: 0 -2rem 2.25rem;
+  padding: 0.85rem 2rem 1.05rem;
+  background: linear-gradient(
+    to bottom,
+    var(--cream) 70%,
+    rgba(0, 0, 0, 0)
+  );
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+@media (max-width: 640px) {
+  .menu-tabs-wrap {
+    top: 3.75rem;
+  }
+}
+
+.menu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.menu-tab {
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.menu-tab:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--ink);
+}
+
+.menu-tab:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.menu-tab--active {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+.menu-tabs__blurb {
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  margin: 0.75rem 0 0;
+}
+
+/* Panels */
+.menu-panels {
+  min-height: 12rem;
+}
+
+.menu-panel[hidden] {
+  display: none;
+}
+
+.menu-section + .menu-section {
+  margin-top: 2.75rem;
+  padding-top: 2.75rem;
+  border-top: 1px solid var(--cream-dark);
+}
+
+.menu-section__head {
+  margin-bottom: 1.25rem;
+}
+
+.menu-section__title {
+  font-size: 1.5rem;
+  margin: 0 0 0.35rem;
+}
+
+.menu-section__note {
+  margin: 0;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.menu-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item + .menu-item {
+  margin-top: 1.35rem;
+}
+
+.menu-item__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.menu-item__name {
+  font-weight: 600;
+  color: var(--ink);
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 85%;
+}
+
+.menu-item__dietary {
+  margin-left: 0.35rem;
+  white-space: nowrap;
+}
+
+.menu-dietary {
+  display: inline-block;
+  margin-left: 0.2rem;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.menu-item__dots {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.25);
+  transform: translateY(-0.2em);
+}
+
+.menu-item__price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.menu-item__desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.menu-footer {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--cream-dark);
+  text-align: center;
+}
+
+.menu-footer__note {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.menu-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-footer__pdf {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.menu-footer__pdf:hover {
+  color: var(--ink);
+}
+
+.menu-footer__link {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.menu-footer__link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Solid header (SiteHeader on /menu, /reserve, /visit) */
+.home .home-header.home-header--solid,
+.menu-page .home-header.home-header--solid,
+.reserve-page .home-header.home-header--solid,
+.visit-page .home-header.home-header--solid,
+.about-page .home-header.home-header--solid,
+.events-page .home-header.home-header--solid,
+.gallery-page .home-header.home-header--solid,
+.press-page .home-header.home-header--solid,
+.careers-page .home-header.home-header--solid,
+.legal-page .home-header.home-header--solid,
+.notfound-page .home-header.home-header--solid {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  max-width: none;
+  margin: 0;
+  padding: 1rem 1.5rem;
+  background: rgba(15, 14, 17, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.home .home-header.home-header--solid .home-logo,
+.menu-page .home-header.home-header--solid .home-logo,
+.reserve-page .home-header.home-header--solid .home-logo,
+.visit-page .home-header.home-header--solid .home-logo,
+.about-page .home-header.home-header--solid .home-logo,
+.events-page .home-header.home-header--solid .home-logo,
+.gallery-page .home-header.home-header--solid .home-logo,
+.press-page .home-header.home-header--solid .home-logo,
+.careers-page .home-header.home-header--solid .home-logo,
+.legal-page .home-header.home-header--solid .home-logo,
+.notfound-page .home-header.home-header--solid .home-logo {
+  color: var(--ink);
+}
+
+.home .home-header.home-header--solid .home-nav a,
+.menu-page .home-header.home-header--solid .home-nav a,
+.reserve-page .home-header.home-header--solid .home-nav a,
+.visit-page .home-header.home-header--solid .home-nav a,
+.about-page .home-header.home-header--solid .home-nav a,
+.events-page .home-header.home-header--solid .home-nav a,
+.gallery-page .home-header.home-header--solid .home-nav a,
+.press-page .home-header.home-header--solid .home-nav a,
+.careers-page .home-header.home-header--solid .home-nav a,
+.legal-page .home-header.home-header--solid .home-nav a,
+.notfound-page .home-header.home-header--solid .home-nav a {
+  color: var(--ink-muted);
+}
+
+.home .home-header.home-header--solid .home-nav a:hover,
+.menu-page .home-header.home-header--solid .home-nav a:hover,
+.reserve-page .home-header.home-header--solid .home-nav a:hover,
+.visit-page .home-header.home-header--solid .home-nav a:hover,
+.about-page .home-header.home-header--solid .home-nav a:hover,
+.events-page .home-header.home-header--solid .home-nav a:hover,
+.gallery-page .home-header.home-header--solid .home-nav a:hover,
+.press-page .home-header.home-header--solid .home-nav a:hover,
+.careers-page .home-header.home-header--solid .home-nav a:hover,
+.legal-page .home-header.home-header--solid .home-nav a:hover,
+.notfound-page .home-header.home-header--solid .home-nav a:hover {
+  color: var(--ink);
+}
+
+.home .home-header.home-header--solid .home-nav a.is-active,
+.menu-page .home-header.home-header--solid .home-nav a.is-active,
+.reserve-page .home-header.home-header--solid .home-nav a.is-active,
+.visit-page .home-header.home-header--solid .home-nav a.is-active,
+.about-page .home-header.home-header--solid .home-nav a.is-active,
+.events-page .home-header.home-header--solid .home-nav a.is-active,
+.gallery-page .home-header.home-header--solid .home-nav a.is-active,
+.press-page .home-header.home-header--solid .home-nav a.is-active,
+.careers-page .home-header.home-header--solid .home-nav a.is-active,
+.legal-page .home-header.home-header--solid .home-nav a.is-active,
+.notfound-page .home-header.home-header--solid .home-nav a.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .home .home-header.home-header--solid .home-nav,
+  .menu-page .home-header.home-header--solid .home-nav,
+  .reserve-page .home-header.home-header--solid .home-nav,
+  .visit-page .home-header.home-header--solid .home-nav,
+  .about-page .home-header.home-header--solid .home-nav,
+  .events-page .home-header.home-header--solid .home-nav,
+  .gallery-page .home-header.home-header--solid .home-nav,
+  .press-page .home-header.home-header--solid .home-nav,
+  .careers-page .home-header.home-header--solid .home-nav,
+  .legal-page .home-header.home-header--solid .home-nav,
+  .notfound-page .home-header.home-header--solid .home-nav {
+    display: none;
+  }
+
+  .home .home-header.home-header--solid .home-nav-toggle,
+  .menu-page .home-header.home-header--solid .home-nav-toggle,
+  .reserve-page .home-header.home-header--solid .home-nav-toggle,
+  .visit-page .home-header.home-header--solid .home-nav-toggle,
+  .about-page .home-header.home-header--solid .home-nav-toggle,
+  .events-page .home-header.home-header--solid .home-nav-toggle,
+  .gallery-page .home-header.home-header--solid .home-nav-toggle,
+  .press-page .home-header.home-header--solid .home-nav-toggle,
+  .careers-page .home-header.home-header--solid .home-nav-toggle,
+  .legal-page .home-header.home-header--solid .home-nav-toggle,
+  .notfound-page .home-header.home-header--solid .home-nav-toggle {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(20, 17, 15, 0.25);
+    color: var(--ink-muted);
+  }
+}

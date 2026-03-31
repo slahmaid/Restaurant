@@ -1,0 +1,260 @@
+/**
+ * Premium polish layer (global).
+ * Intentionally subtle: surfaces, shadows, grain, focus, and typography smoothing.
+ */
+
+:root {
+  --surface-0: var(--color-cream);
+  --surface-1: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --surface-3: rgba(255, 255, 255, 0.08);
+
+  --border-1: rgba(255, 255, 255, 0.14);
+  --border-2: rgba(255, 255, 255, 0.2);
+
+  --shadow-1: 0 14px 32px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 24px 70px rgba(0, 0, 0, 0.55);
+
+  --radius-1: 10px;
+  --radius-2: 14px;
+
+  /* Motion system tokens */
+  --motion-fast: 180ms;
+  --motion-base: 300ms;
+  --motion-slow: 520ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --stagger-step: 55ms;
+}
+
+html {
+  text-rendering: geometricPrecision;
+}
+
+body {
+  color: var(--color-ink-muted);
+  background: radial-gradient(1200px 700px at 70% -10%, rgba(122, 22, 48, 0.18), rgba(0, 0, 0, 0) 60%),
+    radial-gradient(900px 600px at 10% 10%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0) 55%),
+    var(--surface-0);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--line-body);
+  font-weight: var(--font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle grain/film overlay (very light). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.06;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: rgba(122, 22, 48, 0.35);
+  color: var(--color-ink);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* Global heading rhythm */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-ink);
+  letter-spacing: var(--track-tight);
+  margin-top: 0;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--line-tight);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--line-snug);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--line-snug);
+}
+
+p,
+li {
+  line-height: var(--line-body);
+}
+
+small,
+.site-footer__copy,
+.site-footer__nav a {
+  font-size: var(--fs-meta);
+}
+
+/* Consistent mini-label style used across pages */
+[class$='__eyebrow'],
+[class*='__eyebrow '],
+[class$='__label'],
+[class*='__label '] {
+  font-size: var(--fs-kicker);
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+}
+
+/* Consistent focus ring across the whole app. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Shared interactive polish */
+.btn,
+.highlight-card,
+.story-teaser__grid,
+.faq-item,
+.press-quote,
+.events-offering-card,
+.careers-role,
+.visit-section--card,
+.press-kit,
+.events-process,
+.reservation-booking__side,
+.gallery-tile,
+.menu-tab {
+  transition:
+    transform var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-standard),
+    border-color var(--motion-base) var(--ease-standard),
+    background-color var(--motion-base) var(--ease-standard),
+    opacity var(--motion-base) var(--ease-standard);
+}
+
+.btn {
+  font-size: var(--fs-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.01em;
+}
+
+.highlight-card:hover,
+.press-quote:hover,
+.events-offering-card:hover,
+.careers-role:hover,
+.visit-section--card:hover,
+.reservation-booking__side:hover,
+.press-kit:hover,
+.events-process:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--border-2);
+}
+
+.btn:active,
+.menu-tab:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+/* Entrance choreography: one shared reveal language across pages */
+@media (prefers-reduced-motion: no-preference) {
+  .home main > section:not(.hero),
+  .menu-main > *:not(.menu-tabs-wrap),
+  .reserve-main > *,
+  .visit-main > *,
+  .about-main > *,
+  .events-main > *,
+  .careers-main > *,
+  .legal-main > *,
+  .gallery-main > *,
+  .press-main > *,
+  .notfound-main > * {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: reveal-up var(--motion-slow) var(--ease-emphasized) forwards;
+  }
+
+  .home main > section:not(.hero):nth-child(2),
+  .menu-main > *:nth-child(2),
+  .reserve-main > *:nth-child(2),
+  .visit-main > *:nth-child(2),
+  .about-main > *:nth-child(2),
+  .events-main > *:nth-child(2),
+  .careers-main > *:nth-child(2),
+  .legal-main > *:nth-child(2),
+  .gallery-main > *:nth-child(2),
+  .press-main > *:nth-child(2),
+  .notfound-main > *:nth-child(2) {
+    animation-delay: calc(var(--stagger-step) * 1);
+  }
+
+  .home main > section:not(.hero):nth-child(3),
+  .menu-main > *:nth-child(3),
+  .reserve-main > *:nth-child(3),
+  .visit-main > *:nth-child(3),
+  .about-main > *:nth-child(3),
+  .events-main > *:nth-child(3),
+  .careers-main > *:nth-child(3),
+  .legal-main > *:nth-child(3),
+  .gallery-main > *:nth-child(3),
+  .press-main > *:nth-child(3),
+  .notfound-main > *:nth-child(3) {
+    animation-delay: calc(var(--stagger-step) * 2);
+  }
+
+  .home main > section:not(.hero):nth-child(4),
+  .menu-main > *:nth-child(4),
+  .reserve-main > *:nth-child(4),
+  .visit-main > *:nth-child(4),
+  .about-main > *:nth-child(4),
+  .events-main > *:nth-child(4),
+  .careers-main > *:nth-child(4),
+  .legal-main > *:nth-child(4),
+  .gallery-main > *:nth-child(4),
+  .press-main > *:nth-child(4),
+  .notfound-main > *:nth-child(4) {
+    animation-delay: calc(var(--stagger-step) * 3);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+

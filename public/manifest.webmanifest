@@ -1,0 +1,17 @@
+{
+  "name": "Mercato",
+  "short_name": "Mercato",
+  "description": "Seasonal Italian dining in a moody wine-bar setting.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f0e11",
+  "theme_color": "#0f0e11",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
+
